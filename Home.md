@@ -57,4 +57,18 @@ Click Continue, on step 6 you can enter a password if you'd like if not just con
 Type sconfig 
 Type 8 to select Network Settings 
 Type 1 to select index and 1 again to set network adapter addresses 
-select s for static and type 10.0.5.5 for static ip address, 255.255.255.0 for subnet mask and 10.0.5.2 for default gateway 
+Select s for static and type 10.0.5.5 for static ip address, 255.255.255.0 for subnet mask and 10.0.5.2 for default gateway 
+Type 2 to set DNS servers and type 10.0.5.2
+Type 4 to go back to sconfigs main menu 
+- Change Computer Name 
+Type 2 while in sconfigs main menu 
+Type your new computer name 
+- Install AD on Server Core 
+While in the command line type powershell to invoke powershell  
+Type the command "Install-WindowsFeature AD-Domain-Services -IncludeManagementTools" 
+Install the Forest using the command "Install-ADDSForest -DomainName jeffrey.local" and enter your SafeModeAdministratorPassword
+Click y to confirm the install
+Once the system restarts type whoami to make sure you are now on the domain admin account 
+
+# Setting up MGMT01 Machine 
+- Edit settings in Vcenter and change the network adapter from WAN to LAN 
