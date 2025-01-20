@@ -41,3 +41,20 @@ Right click ethernet0 and select properties
 Click Internet Protocol Version 4 and select Properties 
 Enter 10.0.5.100 for IP address 255.255.255.0 for subnet mask and 10.0.5.2 for both default gateway and DNS 
 - Finish setting up Firewall
+Go into a chrome browser and search https://10.0.5.2
+Input pfsense admin credentials 
+Click next until you get to General Information 
+For Hostname enter fw01-firstname 
+For Domain enter firstname.local 
+For Primary DNS enter 8.8.8.8
+Continue to Step 4 where you are going to uncheck Block RFC1918 Private Networks 
+Click Continue, on step 6 you can enter a password if you'd like if not just continue until you can click finish 
+
+#Setting up AD01 Machine 
+- Edit settings in Vcenter and change the network adapter from WAN to LAN 
+- Enter a new password that you will remember 
+- Change Network Settings 
+Type sconfig 
+Type 8 to select Network Settings 
+Type 1 to select index and 1 again to set network adapter addresses 
+select s for static and type 10.0.5.5 for static ip address, 255.255.255.0 for subnet mask and 10.0.5.2 for default gateway 
