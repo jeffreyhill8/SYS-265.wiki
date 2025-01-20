@@ -1,7 +1,10 @@
-Realized that even though I thought I was logged into mgmt01 under the domain I actually wasn't so it was not allowing e into the active directory
-The DNS address has to be changed 
+# Main Overview 
+Throughout this first lab we are going back to what we did inside of SYS255 setting up four different systems making sure they all communicate with one another. Link them all to the same Domain and make sure all of there network configurations are all correct. The only real difference this lab had from SYS-255 was the fact that the AD01 machine never ended up having a GUI so we had to use the management system in order to get some of the configurations for the domain controller. 
 
-Welcome to the SYS-265 wiki!
+# Troubleshooting / Problems that Occurred 
+This lab actually ended up going very smoothly for the most part, the only issue that I actually ended up coming across during the setup of this lab was when configuring the management machine. After setting up all of the network configurations for MGMT01 and adding it to the domain you are supposed to reboot and relog in logged in under the domain, I thought that I had done this but it turns out I did not so whenever I tried to access Active Directory Users and Groups it always gave me an error saying I didn't have the correct permissions. Luckily it didn't take too incredibly long for me to figure this out and everything else worked without a hitch.
+
+# Detailed Instructions for if this has to be done again 
 ## Setting up FW machine 
 - Add a network adapter in edit settings and make it so you have both a WAN and LAN network adapter 
 - Assign firewall interfaces 
@@ -20,8 +23,6 @@ Welcome to the SYS-265 wiki!
 4. Enter 24 for your subnet bit count 
 5. Just press enter when given the option for upstream gateway, LANs don't need upstream gateways 
 6. For the last three questions you can just type n for no for each 
-
-<br />
 
 ## Setting up WKS01 Machine 
 - Edit settings in Vcenter and change the network adapter from WAN to LAN 
