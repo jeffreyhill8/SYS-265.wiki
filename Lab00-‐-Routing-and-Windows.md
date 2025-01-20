@@ -4,7 +4,12 @@ Throughout this first lab we are going back to what we did inside of SYS255 sett
 # Troubleshooting / Problems that Occurred 
 This lab actually ended up going very smoothly for the most part, the only issue that I actually ended up coming across during the setup of this lab was when configuring the management machine. After setting up all of the network configurations for MGMT01 and adding it to the domain you are supposed to reboot and relog in logged in under the domain, I thought that I had done this but it turns out I did not so whenever I tried to access Active Directory Users and Groups it always gave me an error saying I didn't have the correct permissions. Luckily it didn't take too incredibly long for me to figure this out and everything else worked without a hitch.
 
-# Detailed Instructions for if this has to be done again 
+3 Terms or Topics I Want to Learn More About - 
+Forest - 
+Server Core - Server Core is a minimal installation option for Microsoft Windows Server. It provides a server environment with functionality scaled back to core server features and due to limited features it has reduced servicing and management requirement, attack surface, disk and memory usage. 
+RFC1918 Private Networks - 
+
+# Notes on How Everything Was Done 
 ## Setting up FW machine 
 - Add a network adapter in edit settings and make it so you have both a WAN and LAN network adapter 
 - Assign firewall interfaces 
