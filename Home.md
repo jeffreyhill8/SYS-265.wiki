@@ -21,6 +21,8 @@ Welcome to the SYS-265 wiki!
 5. Just press enter when given the option for upstream gateway, LANs don't need upstream gateways 
 6. For the last three questions you can just type n for no for each 
 
+<br />
+
 ## Setting up WKS01 Machine 
 - Edit settings in Vcenter and change the network adapter from WAN to LAN 
 - Setup Local Named administrator account 
