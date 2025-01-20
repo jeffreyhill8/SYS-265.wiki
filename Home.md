@@ -18,7 +18,7 @@ Enter 24 for your subnet bit count
 Just press enter when given the option for upstream gateway, LANs don't need upstream gateways 
 For the last three questions you can just type n for no for each 
 
-#Setting up WKS01 Machine 
+# Setting up WKS01 Machine 
 - Edit settings in Vcenter and change the network adapter from WAN to LAN 
 - Setup Local Named administrator account 
 In the search bar type lusrmgr.msc and press enter 
@@ -50,7 +50,7 @@ For Primary DNS enter 8.8.8.8
 Continue to Step 4 where you are going to uncheck Block RFC1918 Private Networks 
 Click Continue, on step 6 you can enter a password if you'd like if not just continue until you can click finish 
 
-#Setting up AD01 Machine 
+# Setting up AD01 Machine 
 - Edit settings in Vcenter and change the network adapter from WAN to LAN 
 - Enter a new password that you will remember 
 - Change Network Settings 
