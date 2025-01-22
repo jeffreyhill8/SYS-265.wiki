@@ -35,3 +35,13 @@
 1. Go into nmtui if not already in it 
 2. Click on Set system hostname 
 3. Enter the hostname that you would like 
+- Create New Sudo User 
+1. Type adduser jeffrey 
+2. passwd jeffrey 
+3. Enter the password that you would like the account to have 
+4. usermod -aG wheel jeffrey
+- Disable root SSH 
+1. Type the command sudo vi /etc/ssh/sshd_config
+2. Find where is says PermitRootLogin yes
+3. Change the yes to a no 
+4. Save Changes 
