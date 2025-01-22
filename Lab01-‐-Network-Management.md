@@ -1,0 +1,37 @@
+## Setting up Web01 Machine 
+- Edit settings in Vcenter and change the network adapter from WAN to LAN 
+- Set Network Configuration 
+1. Type nmtui 
+2. Click on Edit a connection 
+3. Click on ens192
+4. Change IPv4 Configuration to manual and click show 
+5. Enter 10.0.5.200/24 for your IP address, 10.0.5.2 for your default gateway, and 10.0.5.5 for your DNS server 
+6. Click ok and back 
+- Change Hostname 
+1. Go into nmtui if not already in it 
+2. Click on Set system hostname 
+3. Enter the hostname that you would like 
+
+## How to Enable SNMP services on pfSense 
+1. Go into your wk01 machine 
+2. In a Browser go into https://10.0.5.2
+3. Log into your pfsense account with your username and password 
+4. Click on the Services Drop Down and Select SNMP 
+5. Add a Check Mark to 'Enable the SNMP Daemon and its controls" 
+6. Input a System location, System Contact, as well as Read Community String 
+7. Lastly just bind only the LAN interface and click save 
+
+## Setting up nmon01 Machine 
+- Edit settings in Vcenter and change the network adapter from WAN to LAN 
+- Set Network Configuration 
+1. Type nmtui 
+2. Click on Edit a connection 
+3. Click on ens192
+4. Change IPv4 Configuration to manual and click show 
+5. Enter 10.0.5.11/24 for your IP address, 10.0.5.2 for your default gateway, and 10.0.5.5 for your DNS server
+6. Next to Search Domains type jeffrey.local 
+7. Click ok and back 
+- Change Hostname 
+1. Go into nmtui if not already in it 
+2. Click on Set system hostname 
+3. Enter the hostname that you would like 
