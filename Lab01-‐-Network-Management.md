@@ -45,3 +45,8 @@
 2. Find where is says PermitRootLogin yes
 3. Change the yes to a no 
 4. Save Changes 
+- Domain Join 
+1. Since you earlier put jeffrey.local in the domain address in nmtui 
+2. Go into DNS Manager for your ad01 machine 
+3. Right Click Jeffrey.local and click New Host (A or AAAA) 
+4. Input name and ip address of nmon machine and make sure add PTR records is checked 
