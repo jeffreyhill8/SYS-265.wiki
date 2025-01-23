@@ -62,3 +62,19 @@ com2sec myNetwork 10.0.5.0/24 SYS265 <br />
 group myROGroup v2c myNetwork <br />
 view all included .1 80 <br />
 access myROGroup "" any noauth exact all none none 
+- Enable, start and check status of the snmpd service 
+1. Run the command 'sudo systemctl enable snmpd'
+2. Run the command 'sudo systemctl start snmpd'
+3. Run the command 'sudo systemctl status snmpd'
+- Allow port 161/udp through the firewall permanently
+1. Run the command 'sudo firewall-cmd --permanent --add-port=161/udp'
+2. Run the command 'sudo firewall-cmd --reload' 
+3. Run the command 'sudo firewall-cmd --list-all'
+
+## Installing SNMP Features on AD01 
+1. Go into server manager on your mgmt machine 
+2. Click Mange in the top right of server manager 
+3. Go into Add Roles and Features 
+4. Go into server selection and select you AD01 Machine 
+5. Go into select features and find SNMP services 
+6. Check mark it and click next until you see the install page where you can install it
