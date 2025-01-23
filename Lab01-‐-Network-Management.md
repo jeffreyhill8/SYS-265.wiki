@@ -57,8 +57,8 @@
 - Change default snmp configurations 
 1. Make a backup of original configuration by running 'sudo cp /etc/snmp/snmpd.conf /etc/snmp/snmpd.conf.backup'
 2. Clear original configuration with the command 'sudo sh -c '> /etc/snmp/snmpd.conf''
-3. Using vi write the new configuration 
-* com2sec myNetwork 10.0.5.0/24 SYS265
-* group myROGroup v2c myNetwork
-* view all included .1 80
-* access myROGroup "" any noauth exact all none none 
+3. Using vi write the new configuration being <br />
+com2sec myNetwork 10.0.5.0/24 SYS265 <br />
+group myROGroup v2c myNetwork <br />
+view all included .1 80 <br />
+access myROGroup "" any noauth exact all none none 
