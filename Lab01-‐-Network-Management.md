@@ -73,8 +73,26 @@ access myROGroup "" any noauth exact all none none
 
 ## Installing SNMP Features on AD01 
 1. Go into server manager on your mgmt machine 
-2. Click Mange in the top right of server manager 
+2. Click Manage in the top right of server manager 
 3. Go into Add Roles and Features 
 4. Go into server selection and select you AD01 Machine 
 5. Go into select features and find SNMP services 
 6. Check mark it and click next until you see the install page where you can install it
+
+## Install SNMP Tools on MGMT01
+1. Go into server manager on your mgmt machine 
+2. Click Manage in the top right of server manager 
+3. Go into Add Roles and Features 
+4. Go into server selection and select you MGMT01 Machine 
+5. Go into select features and expand Remote Server Administration Tools 
+6. Expand Feature administration tools 
+7. Select SNMP Tools
+6. Click next until you see the install page where you can install it
+
+## Enable Remote Management on AD01 
+- We need to change a firewall rule in AD so that we no longer get an error 
+1. Invoke a remote powershell session with AD01 from mgmt by running the command 'Enter-PSSession -ComputerName ad01-jeffrey -Credential (Get-Credential)
+2. Run the command 'Set-NetFirewallRule -DisplayGroup "Remote Event Log Management" -Enabled True'
+- Go into Server manager 
+- Select All Servers 
+- Right Click your AD01 Machine and select Computer Management
