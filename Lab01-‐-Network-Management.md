@@ -50,3 +50,15 @@
 2. Go into DNS Manager for your ad01 machine 
 3. Right Click Jeffrey.local and click New Host (A or AAAA) 
 4. Input name and ip address of nmon machine and make sure add PTR records is checked 
+
+## Install SNMPD on web01 machine 
+- Go into web01 machine through a putty shell using mgmt machine
+- Run the command 'sudo yum install net-snmp-utils net-snmp'
+- Change default snmp configurations 
+1. Make a backup of original configuration by running 'sudo cp /etc/snmp/snmpd.conf /etc/snmp/snmpd.conf.backup'
+2. Clear original configuration with the command 'sudo sh -c '> /etc/snmp/snmpd.conf''
+3. Using vi write the new configuration 
+> com2sec myNetwork 10.0.5.0/24 SYS265
+> group myROGroup v2c myNetwork
+> view all included .1 80
+> access myROGroup "" any noauth exact all none none 
