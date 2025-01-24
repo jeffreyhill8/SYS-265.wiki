@@ -5,6 +5,9 @@ Throughout this lab we set up SNMP Services on a majority of the machines that w
 There were two small problems that I occurred while going through this lab which were both very stupid small things that I just should have known. For starters I struggled for a decent while with figuring out how to download PuTTY on my mgmt01 machine since there was no web browser. I never realized that if you went into the C drive you can go into program files and just enter internet explorer that way. The other main issue I ran into was more to the fact that I didn't read the lab in its entirety. During the section of the lab where you are supposed to install SNMPD on web01 I only read install SNMPD and since we had been working so much with the nmon01 machine I did all the steps on that instead of web and then was wondering why the command wasn't working for me in the end. They were both pretty stupid mistakes but luckily I was able to fix both without to many issues. 
 
 # 3 Terms or Topics I Want to Learn More About 
+SNMP - SNMP stands for Simple Network Management Protocol, it is an application layer protocol included in the internet protocol suit. Today it is considered one of the most widely accepted protocols for network monitoring. The main use for SNMP is to collect data related to network changes or to determine the status of network connected devices. <br />
+tcpdump - Tcpdump is a command line utility that allows you to capture as well as analyze network traffic going through your system. It is often used to help troubleshoot network issues, as well as a security tool. <br />
+Community String - A community string is a password that allows access to a network devices statistics using the Simple Network Management Protocol (SNMP)
 
 # Notes on How Everything Was Done
 ## Setting up Web01 Machine 
