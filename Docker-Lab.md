@@ -1,0 +1,24 @@
+## Setting up Docker01 VM: 
+- How to configure your static IP using Netplan 
+1. Edit Netplan yaml file using the command 'sudo nano /etc/netplan/00-installer-config.yaml'
+2. Change dhcp4 from yes to no 
+3. Under dhcp4 add sections for addresses:, routs:, and nameservers:
+4. Under addresses indent and enter - 10.0.5.12/24, this is your IP address under routes add - to: 0.0.0.0/0 enter and type via: 10.0.5.2 since this is our default gateway and under nameservers tab and type addresses: and under that tab and type - 10.0.5.5 since this is our DNS address. 
+5. Now we can do ctrl x and type Y to save the changes 
+6. Enter the command 'sudo netplan apply' to save changes and now you should have your static address set using Netplan 
+- Set your Hostname and update cloud.cfg to save the new hostname 
+1. Enter the command 'sudo hostnamectl set-hostname docker01-jeffrey' in order to set up a temporary hostname 
+2. In order to save the previous hostname we have to enter cloud.cfg, in order to do this type 'sudo nano /etc/cloud/cloud.cfg'
+3. Next to preserve_hostname: change it to true 
+4. Press ctrl x and Y to save the changes 
+- Manually Update Hosts File 
+1. Enter the command 'sudo nano /etc/hosts' in order to enter the hosts file 
+2. Change the 127.0.0.1 hostname to docker01-jeffrey and change 127.0.1.1 to 10.0.5.12 docker01-jeffrey 
+3. Click ctrl x and type y to save changes 
+- Add a User named Jeffrey 
+1. Type the command 'sudo useradd jeffrey' this creates the user named jeffrey 
+2. Type the command 'sudo usermod -aG sudo jeffrey' this gives the jeffrey user proper permissions 
+3. Type the command 'sudo passwd jeffrey' and enter the password you want to give it in order to change the password 
+4. Now you can type exit and enter using your newly created account rather then champuser 
+- Disable remote root SSH 
+1. 
