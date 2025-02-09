@@ -21,4 +21,20 @@
 3. Type the command 'sudo passwd jeffrey' and enter the password you want to give it in order to change the password 
 4. Now you can type exit and enter using your newly created account rather then champuser 
 - Disable remote root SSH 
-1. 
+1. Use the command 'sudo nano /etc/ssh/sshd_config' to get into SSH config files 
+2. Find the comment that says PermitRootLogin prohibit-password 
+3. Uncomment it and change prohibit-password to no 
+4. Click ctrl x and press y to save changes in the file 
+## Download Docker 
+- Here is a list of commands that will allow you to download docker on Ubuntu 20.04 and check if its running 
+1. sudo apt update 
+2. sudo apt install apt-transport-https ca-certificates curl software-properties-common
+3. curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+4. sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu focal stable"
+5. apt-cache policy docker-ce
+6. sudo apt install docker-ce
+7. sudo systemctl status docker
+- Install Docker Compose 
+1. sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+2. sudo chmod +x /usr/local/bin/docker-compose
+3. docker-compose --version
