@@ -20,7 +20,7 @@
 > sudo chmod +x /usr/local/bin/docker-compose
 
 # Create Directories and Files 
-### Create a directory for weather-dashboard with sub directories backend, db_data, docker-compose.yml, and a .env file (The backend directory should also have a app.py and requirements.txt files in it as well) 
+### : Create a directory for weather-dashboard with sub directories backend, db_data, docker-compose.yml, and a .env file (The backend directory should also have a app.py and requirements.txt files in it as well) :
 > mkdir weather-dashboard && cd weather-dashboard 
 
 > mkdir backend db_data 
