@@ -18,3 +18,13 @@
 > sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 
 > sudo chmod +x /usr/local/bin/docker-compose
+
+# Create Directories and Files 
+### Create a directory for weather-dashboard with sub directories backend, db_data, docker-compose.yml, and a .env file
+> mkdir weather-dashboard && cd weather-dashboard 
+
+> mkdir backend db_data 
+
+> touch backend/{app.py,requirements.txt}
+
+> touch docker-compose.yml .env
