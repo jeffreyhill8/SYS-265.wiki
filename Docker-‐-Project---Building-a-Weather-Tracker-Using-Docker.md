@@ -1,6 +1,9 @@
-> Hi \
-> Hi 
+# Make Sure Docker as well as Docker Compose is downloaded 
+- Install Docker 
+> sudo apt update
 
-> Hi
+> sudo apt install apt-transport-https ca-certificates curl software-properties-common
 
-> Hi
+> curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add - 
+
+> 
