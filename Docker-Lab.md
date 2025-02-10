@@ -1,3 +1,14 @@
+# Main Overview 
+Throughout this lab we end up going through a decent amount of content. For starters we ended up setting up and configuring our Ubuntu VM like we have done previously with all of our other machines. After that we ended up downloading docker onto our ubuntu machines and testing a decent amount of functionality with Docker itself. Past that we set up our own wordpress blogs using docker and learned how to configure them exactly how we want them in the end. 
+
+# Troubleshooting / Problems that Occurred
+In this lab I never ended up running into an overly high amount of problems, the only place where I did end up struggling with is for deliverable 9. When entering in the command that given that is supposed to make the Hello World page that we are supposed to use the port of to enter the command does not actually function the way it is supposed to. To fix this I ended up going forward into deliverable 10 and made my wordpress site, I ended up using the port given to me with the wordpress site and used that to show that I can find and use port numbers to enter these sites even though its not the site actually given with the command.
+
+# Useful Docker Commands 
+- 'docker ___ up' Turns on specified container 
+- 'docker ___ down' Turns off specified container 
+- 'docker ps' Shows a list of docker containers you currently have activated 
+# Notes on how Stuff was Done Throughout the Lab 
 ## Setting up Docker01 VM: 
 - How to configure your static IP using Netplan 
 1. Edit Netplan yaml file using the command 'sudo nano /etc/netplan/00-installer-config.yaml'
