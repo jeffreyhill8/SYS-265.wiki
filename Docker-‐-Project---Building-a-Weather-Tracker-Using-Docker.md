@@ -1,5 +1,5 @@
 # Make Sure Docker as well as Docker Compose is downloaded 
-- Install Docker 
+### Install Docker 
 > sudo apt update
 
 > sudo apt install apt-transport-https ca-certificates curl software-properties-common
@@ -14,7 +14,7 @@
 
 > sudo systemctl status docker
 
-- Install Docker-Compose 
+### Install Docker-Compose 
 > sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
 
 > sudo chmod +x /usr/local/bin/docker-compose
