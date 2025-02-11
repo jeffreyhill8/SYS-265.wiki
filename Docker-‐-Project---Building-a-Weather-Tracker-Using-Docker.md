@@ -181,4 +181,4 @@ You should get a result stating your city, the cities temperature, and the condi
 ### Some nice troubleshooting commands include 
 >     docker ps # Shows what containers are active 
 
-> docker-compose logs backend # Shows where exactly your backend files failed to cooperate 
+>     docker-compose logs backend # Shows where exactly your backend files failed to cooperate 
