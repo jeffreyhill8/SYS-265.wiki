@@ -56,11 +56,11 @@ Replace Your Personal API Key with whatever your API KEY is
 
 > app = FastAPI()
 
-> API_KEY = os.getenv("API_KEY")
-> DB_HOST = "db"
-> DB_NAME = os.getenv("POSTGRES_DB")
-> DB_USER = os.getenv("POSTGRES_USER")
-> DB_PASS = os.getenv("POSTGRES_PASSWORD")
+>     API_KEY = os.getenv("API_KEY")
+>     DB_HOST = "db"
+>     DB_NAME = os.getenv("POSTGRES_DB")
+>     DB_USER = os.getenv("POSTGRES_USER")
+>     DB_PASS = os.getenv("POSTGRES_PASSWORD")
 
 > def get_db_connection():
 >     return psycopg2.connect(
