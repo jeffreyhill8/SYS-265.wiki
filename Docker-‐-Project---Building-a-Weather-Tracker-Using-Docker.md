@@ -28,3 +28,11 @@
 > touch backend/{app.py,requirements.txt}
 
 > touch docker-compose.yml .env
+
+# Edit .env File 
+### Enter the .env file using either nano or vi and enter the following text 
+> POSTGRES_USER=weatheruser \
+> POSTGRES_PASSWORD=weatherpass \
+> POSTGRES_DB=weatherdb \
+> API_KEY=your_openweather_api_key
+
