@@ -175,6 +175,8 @@ Replace Your Personal API Key with whatever your API KEY is
 >     print("Database initialized")
 
 ## Testing / Troubleshooting 
+### Deploy what you created 
+>     docker-compose up --build -d
 ### In order to test if everything works type the following command 
 >     curl http://docker01-jeffrey:8000/weather/(Any City of your Choice) 
 You should get a result stating your city, the cities temperature, and the condition of the city
