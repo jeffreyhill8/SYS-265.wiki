@@ -1,6 +1,6 @@
 ## Make Sure Docker as well as Docker Compose is downloaded 
 ### Install Docker 
-''' sudo apt update
+''' sudo apt update '''
 
 > sudo apt install apt-transport-https ca-certificates curl software-properties-common
 
