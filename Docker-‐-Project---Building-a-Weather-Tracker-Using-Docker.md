@@ -40,9 +40,9 @@
 
 ## Edit .env File 
 ### Enter the .env file using either nano or vi and enter the following text 
->     POSTGRES_USER=weatheruser \
->     POSTGRES_PASSWORD=weatherpass \
->     POSTGRES_DB=weatherdb \
+>     POSTGRES_USER=weatheruser 
+>     POSTGRES_PASSWORD=weatherpass 
+>     POSTGRES_DB=weatherdb 
 >     API_KEY=(Your Personal API Key) 
 
 Replace Your Personal API Key with whatever your API KEY is
@@ -69,7 +69,7 @@ Replace Your Personal API Key with whatever your API KEY is
 >     
 >     @app.get("/weather/{city}")
 >     def get_weather(city: str):
->         url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric"
+>         url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=imperial"
 >         response = requests.get(url)
 >         if response.status_code != 200:
 >             return {"error": "City not found"}
@@ -91,3 +91,13 @@ Replace Your Personal API Key with whatever your API KEY is
 >             "temperature": weather_data["main"]["temp"],
 >             "condition": weather_data["weather"][0]["description"]
 >         }
+
+## Edit backend/requirements.txt
+### Enter the backend/requirements.txt file using either nano or vi and enter the following text 
+>     fastapi
+>     uvicorn
+>     requests
+>     psycopg2
+
+## Edit backend/requirements.txt
+### Enter the backend/requirements.txt file using either nano or vi and enter the following text 
