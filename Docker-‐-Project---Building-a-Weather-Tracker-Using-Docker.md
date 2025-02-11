@@ -62,7 +62,6 @@ Replace Your Personal API Key with whatever your API KEY is
 > DB_USER = os.getenv("POSTGRES_USER")
 > DB_PASS = os.getenv("POSTGRES_PASSWORD")
 
-> # Function to connect to DB
 > def get_db_connection():
 >     return psycopg2.connect(
 >         dbname=DB_NAME, user=DB_USER, password=DB_PASS, host=DB_HOST
@@ -77,7 +76,6 @@ Replace Your Personal API Key with whatever your API KEY is
 >     
 >     weather_data = response.json()
 >     
->     # Store in DB
 >     conn = get_db_connection()
 >     cur = conn.cursor()
 >     cur.execute(
