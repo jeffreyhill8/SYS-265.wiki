@@ -31,6 +31,10 @@
 
 >     touch docker-compose.yml .env
 
+>     touch backend/Dockerfile
+
+>     touch backend/init_db.py
+
 ## Get yourself a Weather API Key 
 1. Go to openweathermap.org
 2. Make an account 
@@ -99,5 +103,45 @@ Replace Your Personal API Key with whatever your API KEY is
 >     requests
 >     psycopg2
 
-## Edit backend/requirements.txt
-### Enter the backend/requirements.txt file using either nano or vi and enter the following text 
+## Edit docker-compose.yml
+### Enter the docker-compose.yml file using either nano or vi and enter the following text 
+>     version: '3.8'
+>     
+>     services:
+>       backend:
+>         command: >
+>           sh -c "python /app/init_db.py && uvicorn app:app --host 0.0.0.0 --port 8000"
+>         command: >
+>           uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+>         build: ./backend
+>         ports:
+>           - "8000:8000"
+>         depends_on:
+>           - db
+>         environment:
+>           - API_KEY=${API_KEY}
+>           - POSTGRES_USER=${POSTGRES_USER}
+>           - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+>           - POSTGRES_DB=${POSTGRES_DB}
+>     
+>       db:
+>         image: postgres:13
+>         restart: always
+>         environment:
+>           - POSTGRES_USER=${POSTGRES_USER}
+>           - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+>           - POSTGRES_DB=${POSTGRES_DB}
+>         volumes:
+>           - ./db_data:/var/lib/postgresql/data
+
+## Edit backend/Dockerfile
+### Enter the backend/Dockerfile file using either nano or vi and enter the following text 
+>     FROM python:3.9
+>     WORKDIR /app
+>     COPY . .
+>     
+>     RUN pip install --no-cache-dir -r requirements.txt
+>     
+>     EXPOSE 8000
+>     
+>     CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
