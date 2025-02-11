@@ -29,11 +29,19 @@
 
 > touch docker-compose.yml .env
 
+# Get yourself a Weather API Key 
+1. Go to openweathermap.org
+2. Make an account 
+3. Click on your username in the top right and press My API keys
+4. Enter a name and click Generate to make yourself an API Key
+5. Keep this key for the next step 
+
 # Edit .env File 
 ### Enter the .env file using either nano or vi and enter the following text 
 > POSTGRES_USER=weatheruser \
 > POSTGRES_PASSWORD=weatherpass \
 > POSTGRES_DB=weatherdb \
 > API_KEY=(Your Personal API Key) 
+
 Replace Your Personal API Key with whatever your API KEY is
 
