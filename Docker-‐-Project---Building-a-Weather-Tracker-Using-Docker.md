@@ -34,5 +34,6 @@
 > POSTGRES_USER=weatheruser \
 > POSTGRES_PASSWORD=weatherpass \
 > POSTGRES_DB=weatherdb \
-> API_KEY=your_openweather_api_key
+> API_KEY=(Your Personal API Key) 
+Replace Your Personal API Key with whatever your API KEY is
 
