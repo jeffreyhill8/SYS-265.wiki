@@ -49,45 +49,45 @@ Replace Your Personal API Key with whatever your API KEY is
 
 ## Edit backen/app.py
 ### Enter the backend/app.py file using either nano or vi and enter the following text 
-> from fastapi import FastAPI
-> import requests
-> import os
-> import psycopg2
-
-> app = FastAPI()
-
+>     from fastapi import FastAPI
+>     import requests
+>     import os
+>     import psycopg2
+>     
+>     app = FastAPI()
+>     
 >     API_KEY = os.getenv("API_KEY")
 >     DB_HOST = "db"
 >     DB_NAME = os.getenv("POSTGRES_DB")
 >     DB_USER = os.getenv("POSTGRES_USER")
 >     DB_PASS = os.getenv("POSTGRES_PASSWORD")
-
-> def get_db_connection():
->     return psycopg2.connect(
->         dbname=DB_NAME, user=DB_USER, password=DB_PASS, host=DB_HOST
->     )
-> 
-> @app.get("/weather/{city}")
-> def get_weather(city: str):
->     url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric"
->     response = requests.get(url)
->     if response.status_code != 200:
->         return {"error": "City not found"}
 >     
->     weather_data = response.json()
+>     def get_db_connection():
+>         return psycopg2.connect(
+>             dbname=DB_NAME, user=DB_USER, password=DB_PASS, host=DB_HOST
+>         )
 >     
->     conn = get_db_connection()
->     cur = conn.cursor()
->     cur.execute(
->         "INSERT INTO weather_log (city, temperature) VALUES (%s, %s);",
->         (city, weather_data["main"]["temp"]),
->     )
->     conn.commit()
->     cur.close()
->     conn.close()
-> 
->     return {
->         "city": city,
->         "temperature": weather_data["main"]["temp"],
->         "condition": weather_data["weather"][0]["description"]
->     }
+>     @app.get("/weather/{city}")
+>     def get_weather(city: str):
+>         url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric"
+>         response = requests.get(url)
+>         if response.status_code != 200:
+>             return {"error": "City not found"}
+>     
+>         weather_data = response.json()
+>     
+>         conn = get_db_connection()
+>         cur = conn.cursor()
+>         cur.execute(
+>             "INSERT INTO weather_log (city, temperature) VALUES (%s, %s);",
+>             (city, weather_data["main"]["temp"]),
+>         )
+>         conn.commit()
+>         cur.close()
+>         conn.close()
+>     
+>         return {
+>             "city": city,
+>             "temperature": weather_data["main"]["temp"],
+>             "condition": weather_data["weather"][0]["description"]
+>         }
