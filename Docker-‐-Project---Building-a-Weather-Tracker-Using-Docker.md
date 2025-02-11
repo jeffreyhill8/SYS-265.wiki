@@ -145,3 +145,40 @@ Replace Your Personal API Key with whatever your API KEY is
 >     EXPOSE 8000
 >     
 >     CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+
+## Edit backend/init_db.py
+### Enter the backend/init_db.py file using either nano or vi and enter the following text 
+>     import os
+>     import psycopg2
+>     
+>     DB_NAME = os.getenv("POSTGRES_DB")
+>     DB_USER = os.getenv("POSTGRES_USER")
+>     DB_PASSWORD = os.getenv("POSTGRES_PASSWORD")
+>     DB_HOST = "db"  # This should match the service name in docker-compose.yml
+>     
+>     conn = psycopg2.connect(dbname=DB_NAME, user=DB_USER, password=DB_PASSWORD, host=DB_HOST)
+>     cur = conn.cursor()
+>     
+>     cur.execute("""
+>     CREATE TABLE IF NOT EXISTS weather_log (
+>         id SERIAL PRIMARY KEY,
+>         city TEXT NOT NULL,
+>         temperature FLOAT NOT NULL,
+>         timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+>     );
+>     """)
+>     
+>     conn.commit()
+>     cur.close()
+>     conn.close()
+>     
+>     print("Database initialized")
+
+## Testing / Troubleshooting 
+### In order to test if everything works type the following command 
+>     curl http://docker01-jeffrey:8000/weather/(Any City of your Choice) 
+You should get a result stating your city, the cities temperature, and the condition of the city
+### Some nice troubleshooting commands include 
+>     docker ps # Shows what containers are active 
+
+> docker-compose logs backend # Shows where exactly your backend files failed to cooperate 
