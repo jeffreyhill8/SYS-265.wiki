@@ -1,0 +1,1 @@
+WOULDN'T FRICKING PULL git reset --hard origin/main error Pulling is not possible because you have unmerged files Reedit REDME 
