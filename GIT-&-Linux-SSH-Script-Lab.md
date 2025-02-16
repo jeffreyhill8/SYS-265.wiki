@@ -1,4 +1,3 @@
-WOULDN'T FRICKING PULL git reset --hard origin/main error Pulling is not possible because you have unmerged files Reedit REDME 
 # Main Overview 
 Throughout this lab we were able to learn all about GIT as well as how we can edit it though not only Linux but also windows remotely. We are able to learn how to add configurations, source files, and scripts to your repository and how to push/pull in order to get these changes onto your actual repository. As well as that we also learned how to make SSH keys and public keys in order to do passwordless user logons using these systems. I did end up running into quite a few problems throughout this lab but I was still able top complete everything after a little bit and it was very interesting to see all the different ways to do this kind of stuff. The fact you can edit your github repository remote like this I found incredibly interesting and cool.
 
