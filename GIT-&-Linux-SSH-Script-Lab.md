@@ -27,4 +27,6 @@ WOULDN'T FRICKING PULL git reset --hard origin/main error Pulling is not possibl
 3. Just click next through all the default options 
 4. Go into Git Bash on your windows computer 
 - Clone the git repo 
-1. Use the command >     git clone https://github.com/<Username>/<Repo>
+1. Use the command 
+>     git clone https://github.com/<Username>/<Repo>
+2. Login to your github 
