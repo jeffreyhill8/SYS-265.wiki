@@ -2,6 +2,4 @@ WOULDN'T FRICKING PULL git reset --hard origin/main error Pulling is not possibl
 
 ## Using Git on Linux 
 - How to Install git on docker01 (Ubuntu) 
->    sudo apt update 
-2. 
->     sudo apt update
+1. >     sudo apt update
