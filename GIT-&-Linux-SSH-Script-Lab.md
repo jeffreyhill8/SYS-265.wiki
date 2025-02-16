@@ -4,11 +4,10 @@ Throughout this lab we were able to learn all about GIT as well as how we can ed
 
 # Troubleshooting / Problems that Occurred
 I definitely cannot say that I did not run into any problems throughout the execution of this lab but in the end I was able to figure out the solution to each, there are three main problems that I am going to list below and talk about how I fixed the issues of. 
-1. Git Pull - One of the main problem I ran into throughout this lab is when I was trying to use git pull on my docker01 machine to see it pull my README.md file, whenever I did this command I kept on getting an error basically stating that pulling is not possible because you have unmerged files. Basically its looking through two different areas and finding a problem pulling in order to fix this the only thing I ended up doing was running the command. 
->     git reset --hard origin/main
-This command basically forcefully resets your local branch which often fixes problems with merging 
-Push 
-Login 
+1. git pull - One of the main problem I ran into throughout this lab is when I was trying to use git pull on my docker01 machine to see it pull my README.md file, whenever I did this command I kept on getting an error basically stating that pulling is not possible because you have unmerged files. Basically its looking through two different areas and finding a problem pulling in order to fix this the only thing I ended up doing was running the command. 
+>     git reset --hard origin/main #This command basically forcefully resets your local branch which often fixes problems with merging 
+2. git Push - The second main Issue I ran into during the execution of this command was the fact that when I would do the command git push instead of just pushing what I needed it to it would instead ask for a username and password but passwords stopped being used in 2021 making this impossible to use. In order to fix this issue I ended up making a SSH key allowing me entry, you can see the steps to do this at the bottom of this tech journal. 
+3. docker01 Login - The last main issue I ended up running into throughout the execution of this lab was due to the making of my script for deliverables 9 and 10, after I finished my script I realized it did indeed work and do its purpose but when I tried to putty back into my docker machine normally I no longer could because now it was looking for public key entries for every remote login attempt. To fix this all I did was make some changes to the script and it didn't end up being to difficult but I still found this an interesting problem to run into.  
 
 # Notes on how Stuff was Done Throughout the Lab 
 ## Using Git on Linux 
