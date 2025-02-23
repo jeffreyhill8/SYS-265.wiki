@@ -3,18 +3,18 @@
 - Set Network Configurations 
 1. sudo nano /etc/netplan/01-netcfg.yaml
 2. Input the following 
-     network:
-       version: 2
-       renderer: networkd
-       ethernets:
-         addresses:
-           - 10.0.5.90/24
-         routes:
-           - to: default
-             via: 10.0.5.2
-         nameservers:
-           addresses:
-             - 10.0.5.5
+>     network:
+>       version: 2
+>       renderer: networkd
+>       ethernets:
+>         addresses:
+>           - 10.0.5.90/24
+>         routes:
+>           - to: default
+>             via: 10.0.5.2
+>         nameservers:
+>           addresses:
+>             - 10.0.5.5
 ## Setting up Ansible1 machine
 - Add a network adapter in edit settings and make it so you have both a WAN and LAN network adapter
 - Set Network Configurations 
