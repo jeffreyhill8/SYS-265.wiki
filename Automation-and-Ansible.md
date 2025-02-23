@@ -15,6 +15,27 @@
 >         nameservers:
 >           addresses:
 >             - 10.0.5.5
+3. Ctrl X and save the yaml file 
+4. Run the command 'Sudo netplan apply'
+5. Now your network configurations should be finished 
+- Change Hostname 
+1. Set the hostname to controller-jeffre
+>     sudo hostnamectl set-hostname controller-jeffrey
+2. We are then going to want to change /etc/hosts
+>     sudo nano /etc/hosts
+3. Change the 127.0.1.1 line to 127.0.1.1 controller
+- Create two users one with your name and one deployer 
+1. Create the user using this command 
+>     sudo adduser your_name
+>     sudo adduser deployer
+2. Create Passwords for your created user using these commands
+>     sudo passwd your_name
+>     sudo passwd deployer 
+3. Make them sudo users using this command
+>     sudo usermod -aG sudo your_name
+>     sudo usermod -aG sudo deployer
+4. You should now have two new sudo accounts one named your_name and one named deployer run 'sudo reboot' just to make sure everything is saved correctly 
+- 
 ## Setting up Ansible1 machine
 - Add a network adapter in edit settings and make it so you have both a WAN and LAN network adapter
 - Set Network Configurations 
