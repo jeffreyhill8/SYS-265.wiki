@@ -35,7 +35,7 @@
 >     sudo usermod -aG sudo your_name
 >     sudo usermod -aG sudo deployer
 4. You should now have two new sudo accounts one named your_name and one named deployer run 'sudo reboot' just to make sure everything is saved correctly 
-- 
+
 ## Setting up Ansible1 machine
 - Add a network adapter in edit settings and make it so you have both a WAN and LAN network adapter
 - Set Network Configurations 
@@ -44,6 +44,13 @@
 3. Go to Edit a Connection 
 4. Select ens192 and go down to IPv4 configuration and change it to Manual
 5. Change the IP address to 10.0.5.91/24 the Gateway to 10.0.5.2 and the DNS servers to 10.0.5.5 and you can click ok to nmtui and leave
+- Create a deployer user on this account
+1. Create the user using this command 
+>     sudo useradd deployer
+2. Create Passwords for your created user using these commands
+>     sudo passwd deployer 
+3. Make them sudo users using this command
+>     sudo usermod -aG wheel deployer
 
 ## Setting up Ansible2 machine
 - Add a network adapter in edit settings and make it so you have both a WAN and LAN network adapter
@@ -53,3 +60,16 @@
 3. Go to Edit a Connection 
 4. Select ens192 and go down to IPv4 configuration and change it to Manual
 5. Change the IP address to 10.0.5.92/24 the Gateway to 10.0.5.2 and the DNS servers to 10.0.5.5 and you can click ok to nmtui and leave
+- Create a deployer user on this account
+1. Create the user using this command 
+>     sudo useradd deployer
+2. Create Passwords for your created user using these commands
+>     sudo passwd deployer 
+3. Make them sudo users using this command
+>     sudo usermod -aG wheel deployer
+
+## Fun Ansible Commands 
+- Ansible installation command 
+>     sudo apt install ansible sshpass python3-paramiko
+- To assure installation run 
+>     sudo ansible --verion
