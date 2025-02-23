@@ -86,3 +86,34 @@
 >     sudo apt install ansible sshpass python3-paramiko
 - To assure installation run 
 >     sudo ansible --verion
+
+## Run an ansible galaxy role 
+1. In your deployer account on controller create a directory for ansible and roles inside of ansible 
+>     mkdir -p ansible/roles
+2. Put both your ansible machines in an inventory.txt dock 
+>     cd ansible/
+>     echo ansible1-jeffrey >> inventory.txt
+>     echo ansible2-jeffrey >> inventory.txt
+3. Find a role you want to install using the website galaxy.andible.com
+4. Install the role
+5. Change inventory.txt so that whichever machine you want to put the role on is labeled correlating to that role 
+6. Create a playbook for the role the example for webmin is shown below 
+>     ---
+>     - name: webmin SYS265
+>       hosts: webmin
+>       become: true
+>       vars:
+>         install_utilities: false
+>         firewalld_enable: true
+>       roles:
+>       - semuadmin.webmin
+>     
+>       tasks:
+>       - name: add firewall rule
+>         firewalld
+>           port: 10000/tcp
+>           permanent: true
+>           state: enabled
+7. In order to run the playbook run the command 
+>     ansible-playbook -i inventory.txt roles/webmin.yml
+8. If everything was configured correctly you should not get an error 
