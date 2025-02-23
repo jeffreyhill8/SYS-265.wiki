@@ -68,6 +68,19 @@
 3. Make them sudo users using this command
 >     sudo usermod -aG wheel deployer
 
+## Passwordless SSH 
+- Create deployer sudo user elevation privelages without password 
+1. On each machine run the command 
+>     sudo nano /etc/sudoers.d/sys265
+2. Once in nano on each machine enter
+>     deployer  ALL=(ALL) NOPASSWORD: ALL
+- Create an RSA Keypair 
+1. Start Key Encryption
+>     eval $(ssh-agent)
+>     ssh-add -t 14400
+2. Here you should be able to press default for location and enter a passphrase if wanted 
+3. SSH into ansible1 or ansible2 and you should not need a password for login 
+
 ## Fun Ansible Commands 
 - Ansible installation command 
 >     sudo apt install ansible sshpass python3-paramiko
