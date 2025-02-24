@@ -8,6 +8,18 @@ This lab was quite the endeavor, having everyone set up three brand new machines
 - If you look inside registry keys you can go to local machine > software > OpenSSH > DefaultShell this should be stating that the default shell is powershell for SSH but instead of it stating C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe. Instead it said C:|Windows\System32...
 - ALL IT WAS WAS A STUPID PIPE INSTEAD OF BACKSLASH 
 ## The First Ansible Galaxy Playbook Execution
+- When entering the given playbook inside the lab and trying to execute it you will continue to get an error 
+- There is a configuration that needs to be made within the yml that was used to originally install the service 
+- First 'cd roles/semuadmin.webmin/tasks/
+- nano the webmin.yml file and change the when: ansible os family == "Redhat" to be Rocky instead of Redhat
+- Now when you retry to run the playbook everything should run smoothly 
+## Initial Network Configurations 
+- The last big time waster I had in this lab was the initial network configurations with ansible1, ansible2, and especially controller 
+- for some apparent reason even with all normal configurations some commands such as nslookup ad01 and commands to that degree did not work 
+- I don't have any exact config files to change but I ended up having to do this twice due to when trying to delete snapshots to make new ones when I clicked delete instead of deleting the snapshot they reverted me to the original
+- This made me have to fix these issues twice and both times I continued altering config files until I eventually got the right outputs for all the commands. 
+## Other Issues 
+- There were of course some other smaller issues but these three above are the three issues that I spent a real good amount of time trying to troubleshoot and fix 
 
 # Notes on How Everything was Done
 ## Setting up Controller machine
