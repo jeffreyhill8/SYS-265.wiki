@@ -1,3 +1,15 @@
+# Main Overview 
+This lab was quite the endeavor, having everyone set up three brand new machines including controller, ansible1, and ansible2. As well as configuring SSH setting throughout all of them as well as mgmt01 and wks01. As well as that we were able to get into ansible throughout this lab learning all about ansible-galaxy playbooks for Linux as well as chocolatey playbooks for windows. This lab introduced us to automation and allowed us the opportunity to have a much higher understanding of each of your machines because I can guarantee a majority of this lab is probably troubleshooting. 
+
+# Troubleshooting / Problems that Occurred
+## MGMT01 SSH 
+- The ability to SSH into mgmt01 from my controller was almost the end to me, no matter what I did it felt like it would ask for the password of jeffrey.hill-adm but even if the entered password was correct nothing would end up working. 
+- I spent so damn long troubleshooting this issue with no evail but eventually the issue did end up showing itself and it was INCREDIBLY stupid 
+- If you look inside registry keys you can go to local machine > software > OpenSSH > DefaultShell this should be stating that the default shell is powershell for SSH but instead of it stating C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe. Instead it said C:|Windows\System32...
+- ALL IT WAS WAS A STUPID PIPE INSTEAD OF BACKSLASH 
+## The First Ansible Galaxy Playbook Execution
+
+# Notes on How Everything was Done
 ## Setting up Controller machine
 - Add a network adapter in edit settings and make it so you have both a WAN and LAN network adapter
 - Set Network Configurations 
